@@ -3,7 +3,7 @@ import Transaction from '../models/transactionModel.js';
 
 export const getInsights = async (req, res) => {
   try {
-    const userId = req.body.userId;
+    const userId = req.user?._id;
 
     if (!process.env.OPENAI_API_KEY) {
       return res.status(200).json({
@@ -107,8 +107,30 @@ export const getInsights = async (req, res) => {
       data: mappedInsights,
     });
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ success: false, message: "Server Error analyzing insights" });
+    console.error("[ai:insights] error:", error);
+    return res.status(200).json({
+      success: true,
+      data: [
+        {
+          type: "alert",
+          title: "AI Unavailable",
+          description:
+            "AI insights are temporarily unavailable. You can still add income/expense and view your dashboard normally.",
+          icon: "AlertTriangle",
+          color: "text-amber-500",
+          bgColor: "bg-amber-100 dark:bg-amber-900/30",
+        },
+        {
+          type: "suggestion",
+          title: "Quick Tip",
+          description:
+            "Track expenses daily for a week—small recurring spends are usually the easiest to optimize.",
+          icon: "Sparkles",
+          color: "text-blue-500",
+          bgColor: "bg-blue-100 dark:bg-blue-900/30",
+        },
+      ],
+    });
   }
 };
 
@@ -126,7 +148,7 @@ export const getTip = async (req, res) => {
   ];
   
   try {
-    const userId = req.body.userId;
+    const userId = req.user?._id;
     
     if (process.env.OPENAI_API_KEY) {
       const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
