@@ -29,11 +29,15 @@ export default function AddTransaction() {
     setError("");
     
     try {
-      const response = await api.post("/transactions/add", {
+      const payload = {
         ...formData,
         amount: Number(formData.amount),
         type
-      });
+      };
+
+      console.log("[add-transaction] payload:", payload);
+
+      const response = await api.post("/transaction/add", payload);
       
       if (response.data.success) {
         navigate("/transactions");
@@ -41,7 +45,7 @@ export default function AddTransaction() {
         setError(response.data.message || "Failed to add transaction");
       }
     } catch (err) {
-      setError(err.response?.data?.message || "An error occurred");
+      setError(err.response?.data?.message || err.message || "An error occurred");
     } finally {
       setLoading(false);
     }

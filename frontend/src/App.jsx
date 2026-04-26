@@ -1,43 +1,18 @@
-import React from 'react'
-import Layout from './components/Layout'
-import { Routes, Route, useNavigate } from "react-router-dom";
-import Dashboard from './components/Dashboard'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Login from "./components/Login";
+import Register from "./components/Register";
+import Dashboard from "./components/Dashboard";
 
-
-const App = () => {
-  const [user,setUser]= useState(null);
-  const [token,setToken]=userState(null);
-  
-  const navigate = useNavigate();
-
-  const clearAuth =() => {
-    try{
-     localStorage.removeItem("user");
-     localStorage.removeItem("token");
-     sessionStorage.removeItem("user");
-     sessionStorage.removeItem("token");
-
-    }
-    catch(error){
-    console.error("clearAuth error:", error);
-    }
-    setUser(null);
-    setToken(null);
-  };
-  const handleLogout=()=>{
-    clearAuth();
-    Navigate("/login");
-  }
+function App() {
   return (
-<>
-   <Routers>
-    <Route element={ <Layout/>}>
-    <Route path='/' element={<Dashboard/>}></Route>
-
-      </Route>
-    </Routers>
-</>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;

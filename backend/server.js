@@ -4,11 +4,9 @@ import dotenv from "dotenv";
 import { connectDB } from "./config/db.js";
 import userRouter from "./routes/userRouter.js";
 import incomeRouter from "./routes/incomeRoute.js";
+import transactionRouter from "./routes/transactionRoute.js";
 
-// dotenv.config(); // MUST BE FIRST
-
-// 🔥 DEBUG (keep this for now)
-// console.log("ENV CHECK:", process.env.MONGO_URI);
+dotenv.config(); // MUST BE FIRST
 
 const app = express();
 const PORT = 4000;
@@ -22,8 +20,17 @@ app.use(express.urlencoded({ extended: true }));
 connectDB();
 
 // routes
-app.use("/api/user", userRouter);
-app.use("/api/user/income",incomeRouter);
+// Auth
+app.use("/api/auth", userRouter);
+app.use("/api/user", userRouter); // alias (legacy)
+
+// Income
+app.use("/api/income", incomeRouter);
+app.use("/api/user/income", incomeRouter); // alias (legacy)
+
+// Expense/Transactions
+app.use("/api/transaction", transactionRouter);
+app.use("/api/expense", transactionRouter); // alias (treat "expense" as transactions API)
 
 app.get("/", (req, res) => {
   res.send("api working");

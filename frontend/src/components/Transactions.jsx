@@ -1,26 +1,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Plus, Download, Filter, Search, Trash2, Loader2, ArrowUpRight, ArrowDownRight } from "lucide-react";
-import { motion } from "framer-motion";
 import { api } from "../lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/Card";
 import { Button } from "./ui/Button";
 import { Input } from "./ui/Input";
 import { Badge } from "./ui/Badge";
 import { getCategoryEmoji } from "../lib/utils";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.05 }
-  }
-};
-
-const itemVariants = {
-  hidden: { y: 20, opacity: 0 },
-  show: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 300, damping: 24 } }
-};
 
 export default function Transactions() {
   const [transactions, setTransactions] = useState([]);
@@ -31,7 +17,7 @@ export default function Transactions() {
   const fetchTransactions = async () => {
     setLoading(true);
     try {
-      const response = await api.get("/transactions/get");
+      const response = await api.get("/transaction/get");
       if (response.data.success) {
         setTransactions(response.data.data);
       }
@@ -49,13 +35,13 @@ export default function Transactions() {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this transaction?")) return;
     try {
-      const response = await api.delete(`/transactions/delete/${id}`);
+      const response = await api.delete(`/transaction/delete/${id}`);
       if (response.data.success) {
         setTransactions(transactions.filter(t => t._id !== id));
       }
     } catch (error) {
       console.error("Failed to delete transaction:", error);
-      alert("Failed to delete transaction");
+      alert(error.response?.data?.message || "Failed to delete transaction");
     }
   };
 
@@ -65,12 +51,7 @@ export default function Transactions() {
   );
 
   return (
-    <motion.div 
-      className="space-y-6"
-      variants={containerVariants}
-      initial="hidden"
-      animate="show"
-    >
+    <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">Transactions</h1>
@@ -123,10 +104,8 @@ export default function Transactions() {
               </div>
             ) : (
               filteredData.map((tx) => (
-                <motion.div 
+                <div 
                   key={tx._id} 
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.01, x: 5 }}
                   className="flex items-center justify-between p-4 bg-white dark:bg-gray-950 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm transition-all hover:shadow-md relative group overflow-hidden"
                 >
                   <div className={`absolute left-0 top-0 bottom-0 w-1 ${tx.type === 'income' ? 'bg-emerald-500' : 'bg-red-500'}`}></div>
@@ -173,12 +152,12 @@ export default function Transactions() {
                       <Trash2 className="h-4 w-4" />
                     </Button>
                   </div>
-                </motion.div>
+                </div>
               ))
             )}
           </div>
         </CardContent>
       </Card>
-    </motion.div>
+    </div>
   );
 }

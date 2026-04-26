@@ -4,7 +4,7 @@ import Transaction from "../models/transactionModel.js";
 export const addTransaction = async (req, res) => {
   try {
     const { description, amount, category, date, type } = req.body;
-    const userId = req.body.userId; // Provided by authMiddleware
+    const userId = req.user?._id;
 
     if (!description || !amount || !category || !date || !type) {
       return res.status(400).json({
@@ -13,9 +13,13 @@ export const addTransaction = async (req, res) => {
       });
     }
 
+    if (!userId) {
+      return res.status(401).json({ success: false, message: "Not authorized" });
+    }
+
     const newTransaction = new Transaction({
       description,
-      amount,
+      amount: Number(amount),
       category,
       date: new Date(date),
       type,
@@ -31,19 +35,19 @@ export const addTransaction = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, message: "Server Error" });
+    res.status(500).json({ success: false, message: error?.message || "Server Error" });
   }
 };
 
 // 📥 GET ALL TRANSACTIONS
 export const getAllTransactions = async (req, res) => {
   try {
-    const userId = req.body.userId;
+    const userId = req.user?._id;
     const transactions = await Transaction.find({ userId }).sort({ date: -1 });
     res.json({ success: true, data: transactions });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, message: "Server Error" });
+    res.status(500).json({ success: false, message: error?.message || "Server Error" });
   }
 };
 
@@ -51,12 +55,12 @@ export const getAllTransactions = async (req, res) => {
 export const updateTransaction = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.body.userId;
+    const userId = req.user?._id;
     const { description, amount, category, type, date } = req.body;
 
     const updated = await Transaction.findOneAndUpdate(
       { _id: id, userId },
-      { description, amount, category, type, date: new Date(date) },
+      { description, amount: Number(amount), category, type, date: new Date(date) },
       { new: true }
     );
 
@@ -74,7 +78,7 @@ export const updateTransaction = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, message: "Server Error" });
+    res.status(500).json({ success: false, message: error?.message || "Server Error" });
   }
 };
 
@@ -82,7 +86,7 @@ export const updateTransaction = async (req, res) => {
 export const deleteTransaction = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.body.userId;
+    const userId = req.user?._id;
 
     const deleted = await Transaction.findOneAndDelete({ _id: id, userId });
 
@@ -99,14 +103,14 @@ export const deleteTransaction = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, message: "Server Error" });
+    res.status(500).json({ success: false, message: error?.message || "Server Error" });
   }
 };
 
 // 📈 SUMMARY
 export const getSummary = async (req, res) => {
   try {
-    const userId = req.body.userId;
+    const userId = req.user?._id;
 
     const transactions = await Transaction.find({ userId });
 
@@ -131,6 +135,6 @@ export const getSummary = async (req, res) => {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ success: false, message: "Server Error" });
+    res.status(500).json({ success: false, message: error?.message || "Server Error" });
   }
 };
