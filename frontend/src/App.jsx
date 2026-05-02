@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Login from "./components/Login";
 import Register from "./components/Register";
 import Dashboard from "./components/Dashboard";
+import Income from "./components/Income";
 import Transactions from "./components/Transactions";
 import AddTransaction from "./components/AddTransaction";
 import Layout from "./components/Layout";
@@ -35,6 +36,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/income" 
+          element={
+            <ProtectedRoute>
+              <Income />
             </ProtectedRoute>
           } 
         />

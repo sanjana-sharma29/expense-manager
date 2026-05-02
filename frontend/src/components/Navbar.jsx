@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronDown, LogOut } from "lucide-react";
-import { navbarStyles } from "../assets/dummyStyle";
+import { ChevronDown, LogOut, Bell, Search, User, Settings } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = ({ user, onLogout }) => {
   const navigate = useNavigate();
@@ -16,97 +16,75 @@ const Navbar = ({ user, onLogout }) => {
   }, [user]);
 
   return (
-    <header className={navbarStyles.header}>
-      <div className={navbarStyles.container}>
-        <button
-          type="button"
-          onClick={() => navigate("/")}
-          className={navbarStyles.logoContainer}
-          aria-label="Go to dashboard"
-        >
-          <span className={navbarStyles.logoText}>Expense Manager</span>
+    <header className="h-20 flex items-center justify-between px-8 bg-transparent sticky top-0 z-20 backdrop-blur-sm">
+      {/* Left: Search Bar (Placeholder) */}
+      <div className="hidden md:flex items-center gap-3 bg-white/50 border border-gray-100 px-4 py-2 rounded-xl focus-within:ring-2 focus-within:ring-sunset-pink/20 transition-all">
+        <Search size={18} className="text-gray-400" />
+        <input 
+          type="text" 
+          placeholder="Search transactions..." 
+          className="bg-transparent border-none outline-none text-sm text-gray-600 placeholder:text-gray-400 w-64"
+        />
+      </div>
+
+      {/* Right: Actions & Profile */}
+      <div className="flex items-center gap-6 ml-auto">
+        {/* Notifications */}
+        <button className="relative p-2 text-gray-500 hover:text-sunset-peach transition-colors">
+          <Bell size={22} />
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-sunset-pink rounded-full border-2 border-white"></span>
         </button>
 
-        <nav className="flex items-center gap-3">
-          <Link
-            to="/transactions"
-            className="text-sm font-medium text-gray-700 hover:text-gray-900 hover:underline underline-offset-4"
+        {/* User Dropdown */}
+        <div className="relative">
+          <button
+            onClick={() => setOpen(!open)}
+            className="flex items-center gap-3 p-1.5 rounded-full hover:bg-white/80 transition-all border border-transparent hover:border-gray-100"
           >
-            Transactions
-          </Link>
-          <Link
-            to="/ai-insights"
-            className="text-sm font-medium text-gray-700 hover:text-gray-900 hover:underline underline-offset-4"
-          >
-            AI Insights
-          </Link>
-
-          {user ? (
-            <div className={navbarStyles.userContainer}>
-              <button
-                type="button"
-                onClick={() => setOpen((v) => !v)}
-                className={navbarStyles.userButton}
-                aria-haspopup="menu"
-                aria-expanded={open}
-              >
-                <div className="relative">
-                  <div className={navbarStyles.userAvatar}>{initials}</div>
-                  <div className={navbarStyles.statusIndicator} />
-                </div>
-                <div className={navbarStyles.userTextContainer}>
-                  <div className={navbarStyles.userName}>{user?.name || "User"}</div>
-                  <div className={navbarStyles.userEmail}>{user?.email || ""}</div>
-                </div>
-                <ChevronDown className={navbarStyles.chevronIcon(open)} />
-              </button>
-
-              {open && (
-                <div role="menu" className={navbarStyles.dropdownMenu}>
-                  <div className={navbarStyles.dropdownHeader}>
-                    <div className="flex items-center gap-3">
-                      <div className={navbarStyles.dropdownAvatar}>{initials}</div>
-                      <div className="min-w-0">
-                        <div className={navbarStyles.dropdownName}>{user?.name || "User"}</div>
-                        <div className={navbarStyles.dropdownEmail}>{user?.email || ""}</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className={navbarStyles.menuItemBorder}>
-                    <button
-                      type="button"
-                      className={navbarStyles.logoutButton}
-                      onClick={() => {
-                        setOpen(false);
-                        onLogout?.();
-                      }}
-                      role="menuitem"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      Logout
-                    </button>
-                  </div>
-                </div>
-              )}
+            <div className="w-9 h-9 rounded-full bg-sunset-gradient flex items-center justify-center text-white text-sm font-bold shadow-sm">
+              {initials}
             </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <Link
-                to="/login"
-                className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+            <ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+          </button>
+
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                className="absolute right-0 mt-3 w-56 bg-white rounded-2xl shadow-xl border border-gray-100 py-2 overflow-hidden"
               >
-                Login
-              </Link>
-              <Link
-                to="/register"
-                className="text-sm font-semibold text-gray-700 hover:text-gray-900"
-              >
-                Register
-              </Link>
-            </div>
-          )}
-        </nav>
+                <div className="px-4 py-3 border-b border-gray-50">
+                  <p className="text-sm font-bold text-gray-800">{user?.name || "User"}</p>
+                  <p className="text-xs text-gray-500 truncate">{user?.email || ""}</p>
+                </div>
+                
+                <div className="p-1">
+                  <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
+                    <User size={16} />
+                    My Profile
+                  </button>
+                  <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-600 hover:bg-gray-50 rounded-lg transition-colors">
+                    <Settings size={16} />
+                    Settings
+                  </button>
+                  <div className="h-px bg-gray-50 my-1 mx-2" />
+                  <button
+                    onClick={() => {
+                      setOpen(false);
+                      onLogout();
+                    }}
+                    className="w-full flex items-center gap-3 px-3 py-2 text-sm text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                  >
+                    <LogOut size={16} />
+                    Logout
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </header>
   );
