@@ -25,6 +25,7 @@ import {
 import { api } from "../lib/api";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { exportToExcel } from "../lib/excelExport";
 
 const Income = () => {
   const [incomes, setIncomes] = useState([]);
@@ -33,16 +34,31 @@ const Income = () => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true);
       try {
+        console.log("Fetching income data from API...");
         const [incomeRes, overviewRes] = await Promise.all([
-          api.get("/income/get"),
+          api.get("/income"),
           api.get("/income/overview")
         ]);
 
-        if (incomeRes.data?.success) setIncomes(incomeRes.data.data);
-        if (overviewRes.data?.success) setStats(overviewRes.data.data);
+        console.log("Income API Response:", incomeRes.data);
+        console.log("Overview API Response:", overviewRes.data);
+
+        if (incomeRes.data?.success) {
+          setIncomes(incomeRes.data.data);
+        } else {
+          console.warn("Income API returned success: false");
+        }
+
+        if (overviewRes.data?.success) {
+          setStats(overviewRes.data.data);
+        } else {
+          console.warn("Overview API returned success: false");
+        }
       } catch (error) {
         console.error("Failed to fetch income data:", error);
+        // Optionally set an error state here to show in the UI
       } finally {
         setLoading(false);
       }
@@ -74,19 +90,9 @@ const Income = () => {
     return last6Months.map(m => grouped[m]);
   }, [incomes]);
 
-  const handleExport = async () => {
-    try {
-      const response = await api.get("/income/downloadexcel", { responseType: 'blob' });
-      const url = window.URL.createObjectURL(new Blob([response.data]));
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'income_report.xlsx');
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-    } catch (error) {
-      console.error("Export failed:", error);
-    }
+  const handleExport = () => {
+    const dataWithTyped = incomes.map(item => ({ ...item, type: 'income' }));
+    exportToExcel(dataWithTyped, "income");
   };
 
   if (loading) {

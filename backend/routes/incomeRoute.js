@@ -14,6 +14,7 @@ const incomeRouter = express.Router();
 // routes
 incomeRouter.post("/add", authMiddleware,addIncome);
 incomeRouter.get("/get",authMiddleware,getAllIncome);
+incomeRouter.get("/", authMiddleware, getAllIncome); // Allow /api/income
 
 incomeRouter.put("/update/:id",authMiddleware,updateIncome);
 incomeRouter.get("/downloadexcel",authMiddleware,downloadIncome);

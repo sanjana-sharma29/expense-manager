@@ -1,7 +1,6 @@
-import Income from "../models/incomeModel.js";
+import Transaction from "../models/transactionModel.js";
 import XLSX from "xlsx";
 import getDateRange from "../utils/dataFilter.js";
-
 
 // ➕ ADD INCOME
 export const addIncome = async (req, res) => {
@@ -10,32 +9,20 @@ export const addIncome = async (req, res) => {
     const userId = req.userId;
 
     if (!userId) {
-      return res.status(401).json({
-        success: false,
-        message: "Unauthorized",
-      });
+      return res.status(401).json({ success: false, message: "Unauthorized" });
     }
 
     if (!description || !amount || !category || !date) {
-      return res.status(400).json({
-        success: false,
-        message: "All fields are required",
-      });
+      return res.status(400).json({ success: false, message: "All fields are required" });
     }
 
-    if (isNaN(amount)) {
-      return res.status(400).json({
-        success: false,
-        message: "Amount must be a number",
-      });
-    }
-
-    const newIncome = new Income({
+    const newIncome = new Transaction({
       description,
       amount: Number(amount),
       category,
       date: new Date(date),
       userId,
+      type: "income",
     });
 
     await newIncome.save();
@@ -48,20 +35,15 @@ export const addIncome = async (req, res) => {
 
   } catch (error) {
     console.error("[income:add]", error);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Server Error",
-    });
+    res.status(500).json({ success: false, message: error.message || "Server Error" });
   }
 };
-
 
 // 📥 GET ALL INCOME
 export const getAllIncome = async (req, res) => {
   try {
     const userId = req.userId;
-
-    const incomes = await Income.find({ userId }).sort({ date: -1 });
+    const incomes = await Transaction.find({ userId, type: "income" }).sort({ date: -1 });
 
     res.json({
       success: true,
@@ -70,13 +52,9 @@ export const getAllIncome = async (req, res) => {
 
   } catch (error) {
     console.error("[income:get]", error);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Server Error",
-    });
+    res.status(500).json({ success: false, message: error.message || "Server Error" });
   }
 };
-
 
 // ✏️ UPDATE INCOME
 export const updateIncome = async (req, res) => {
@@ -85,8 +63,8 @@ export const updateIncome = async (req, res) => {
     const userId = req.userId;
     const { description, amount, category, date } = req.body;
 
-    const updated = await Income.findOneAndUpdate(
-      { _id: id, userId },
+    const updated = await Transaction.findOneAndUpdate(
+      { _id: id, userId, type: "income" },
       {
         ...(description && { description }),
         ...(amount && { amount: Number(amount) }),
@@ -97,10 +75,7 @@ export const updateIncome = async (req, res) => {
     );
 
     if (!updated) {
-      return res.status(404).json({
-        success: false,
-        message: "Income not found",
-      });
+      return res.status(404).json({ success: false, message: "Income not found" });
     }
 
     res.json({
@@ -111,13 +86,9 @@ export const updateIncome = async (req, res) => {
 
   } catch (error) {
     console.error("[income:update]", error);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Server Error",
-    });
+    res.status(500).json({ success: false, message: error.message || "Server Error" });
   }
 };
-
 
 // ❌ DELETE INCOME
 export const deleteIncome = async (req, res) => {
@@ -125,13 +96,10 @@ export const deleteIncome = async (req, res) => {
     const { id } = req.params;
     const userId = req.userId;
 
-    const deleted = await Income.findOneAndDelete({ _id: id, userId });
+    const deleted = await Transaction.findOneAndDelete({ _id: id, userId, type: "income" });
 
     if (!deleted) {
-      return res.status(404).json({
-        success: false,
-        message: "Income not found",
-      });
+      return res.status(404).json({ success: false, message: "Income not found" });
     }
 
     res.json({
@@ -141,20 +109,15 @@ export const deleteIncome = async (req, res) => {
 
   } catch (error) {
     console.error("[income:delete]", error);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Server Error",
-    });
+    res.status(500).json({ success: false, message: error.message || "Server Error" });
   }
 };
 
-
-// 📊 DOWNLOAD EXCEL (FIXED)
+// 📊 DOWNLOAD EXCEL
 export const downloadIncome = async (req, res) => {
   try {
     const userId = req.userId;
-
-    const incomes = await Income.find({ userId }).sort({ date: -1 });
+    const incomes = await Transaction.find({ userId, type: "income" }).sort({ date: -1 });
 
     const data = incomes.map((inc) => ({
       Description: inc.description,
@@ -165,34 +128,19 @@ export const downloadIncome = async (req, res) => {
 
     const worksheet = XLSX.utils.json_to_sheet(data);
     const workbook = XLSX.utils.book_new();
-
     XLSX.utils.book_append_sheet(workbook, worksheet, "Income");
 
-    const buffer = XLSX.write(workbook, {
-      type: "buffer",
-      bookType: "xlsx",
-    });
+    const buffer = XLSX.write(workbook, { type: "buffer", bookType: "xlsx" });
 
-    res.setHeader(
-      "Content-Disposition",
-      "attachment; filename=income.xlsx"
-    );
-    res.setHeader(
-      "Content-Type",
-      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    );
-
+    res.setHeader("Content-Disposition", "attachment; filename=income.xlsx");
+    res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     res.send(buffer);
 
   } catch (error) {
     console.error("[income:download]", error);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Server Error",
-    });
+    res.status(500).json({ success: false, message: error.message || "Server Error" });
   }
 };
-
 
 // 📈 OVERVIEW
 export const getIncomeOverview = async (req, res) => {
@@ -202,14 +150,14 @@ export const getIncomeOverview = async (req, res) => {
 
     const { start, end } = getDateRange(range);
 
-    const incomes = await Income.find({
+    const incomes = await Transaction.find({
       userId,
+      type: "income",
       date: { $gte: start, $lte: end },
     });
 
     const totalIncome = incomes.reduce((acc, cur) => acc + cur.amount, 0);
-    const averageIncome =
-      incomes.length > 0 ? totalIncome / incomes.length : 0;
+    const averageIncome = incomes.length > 0 ? totalIncome / incomes.length : 0;
 
     res.json({
       success: true,
@@ -223,9 +171,10 @@ export const getIncomeOverview = async (req, res) => {
 
   } catch (error) {
     console.error("[income:overview]", error);
-    res.status(500).json({
-      success: false,
-      message: error.message || "Server Error",
+    res.status(500).json({ success: false, message: error.message || "Server Error" });
+  }
+};
+
     });
   }
 };

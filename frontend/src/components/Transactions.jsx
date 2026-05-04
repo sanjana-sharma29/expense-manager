@@ -8,11 +8,17 @@ import { Input } from "./ui/Input";
 import { Badge } from "./ui/Badge";
 import { getCategoryEmoji } from "../lib/utils";
 
+import { exportToExcel } from "../lib/excelExport";
+
 export default function Transactions() {
   const [transactions, setTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
+
+  const handleExport = () => {
+    exportToExcel(transactions, "transactions");
+  };
 
   const fetchTransactions = async () => {
     setLoading(true);
@@ -58,9 +64,13 @@ export default function Transactions() {
           <p className="text-gray-500 dark:text-gray-400">Manage and track your full financial history.</p>
         </div>
         <div className="flex gap-3">
-          <Button variant="outline" className="gap-2 rounded-xl border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
+          <Button 
+            variant="outline" 
+            className="gap-2 rounded-xl border-gray-200 dark:border-gray-800 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm"
+            onClick={handleExport}
+          >
             <Download className="h-4 w-4" />
-            Export CSV
+            Export Excel
           </Button>
           <Button 
             className="rounded-xl gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md border-0"

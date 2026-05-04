@@ -3,6 +3,8 @@ import Login from "./components/Login";
 import Register from "./components/Register";
 import Dashboard from "./components/Dashboard";
 import Income from "./components/Income";
+import Expenses from "./components/Expenses";
+import Profile from "./components/Profile";
 import Transactions from "./components/Transactions";
 import AddTransaction from "./components/AddTransaction";
 import Layout from "./components/Layout";
@@ -44,6 +46,22 @@ function App() {
           element={
             <ProtectedRoute>
               <Income />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/expenses" 
+          element={
+            <ProtectedRoute>
+              <Expenses />
+            </ProtectedRoute>
+          } 
+        />
+        <Route 
+          path="/profile" 
+          element={
+            <ProtectedRoute>
+              <Profile />
             </ProtectedRoute>
           } 
         />
