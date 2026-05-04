@@ -18,6 +18,7 @@ userRouter.post("/login", loginUser);
 // Protected routes
 userRouter.get("/me", authMiddleware, getCurrentUser);
 userRouter.put("/profile", authMiddleware, updateProfile);
+userRouter.put("/update", authMiddleware, updateProfile);    // alias for frontend
 userRouter.put("/password", authMiddleware, updatePassword);
 
 export default userRouter;

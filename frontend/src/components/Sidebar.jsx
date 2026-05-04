@@ -79,21 +79,25 @@ const Sidebar = ({ user, onLogout }) => {
               </div>
             </div>
 
-            {/* Navigation Menu */}
             <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto custom-scrollbar">
               {menuItems.map((item) => (
-                <Link
+                <motion.div
                   key={item.name}
-                  to={item.path}
-                  className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group ${
-                    isActive(item.path)
-                      ? "bg-sunset-gradient text-white shadow-md"
-                      : "text-gray-500 hover:bg-sunset-pink/10 hover:text-sunset-peach"
-                  }`}
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <item.icon size={20} className={isActive(item.path) ? "text-white" : "group-hover:scale-110 transition-transform"} />
-                  <span className="font-medium">{item.name}</span>
-                </Link>
+                  <Link
+                    to={item.path}
+                    className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group ${
+                      isActive(item.path)
+                        ? "bg-sunset-gradient text-white shadow-md"
+                        : "text-gray-500 hover:bg-sunset-pink/10 hover:text-sunset-peach"
+                    }`}
+                  >
+                    <item.icon size={20} className={isActive(item.path) ? "text-white" : "group-hover:scale-110 transition-transform"} />
+                    <span className="font-medium">{item.name}</span>
+                  </Link>
+                </motion.div>
               ))}
             </nav>
 

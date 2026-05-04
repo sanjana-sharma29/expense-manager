@@ -129,25 +129,31 @@ const Dashboard = () => {
           <h1 className="text-3xl font-bold text-gray-800">Finance Dashboard</h1>
           <p className="text-gray-500">Track your income and expenses with ease</p>
         </div>
-        <Link 
-          to="/add-transaction"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-sunset-gradient text-white rounded-xl font-bold shadow-lg shadow-sunset-pink/30 hover:scale-105 transition-transform active:scale-95"
+        <motion.div
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
         >
-          <Plus size={20} />
-          Add Transaction
-        </Link>
+          <Link 
+            to="/add-transaction"
+            className="flex items-center justify-center gap-2 px-6 py-3 bg-sunset-gradient text-white rounded-xl font-bold shadow-lg shadow-sunset-pink/30 transition-transform"
+          >
+            <Plus size={20} />
+            Add Transaction
+          </Link>
+        </motion.div>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {summaryCards.map((card, index) => (
-          <motion.div
-            key={card.title}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-            className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
-          >
+            <motion.div
+              key={card.title}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              whileHover={{ scale: 1.03 }}
+              className="p-6 bg-white rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-default"
+            >
             <div className="flex items-center justify-between mb-4">
               <div className={`p-3 rounded-xl ${card.color}`}>
                 <card.icon size={24} />
@@ -254,7 +260,13 @@ const Dashboard = () => {
           <div className="flex-1 space-y-4 overflow-y-auto custom-scrollbar max-h-[350px] pr-2">
             {data.transactions.length > 0 ? (
               data.transactions.slice(0, 5).map((t, idx) => (
-                <div key={t._id || idx} className="flex items-center gap-4 group">
+                <motion.div 
+                  key={t._id || idx} 
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: idx * 0.05 }}
+                  className="flex items-center gap-4 group"
+                >
                   <div className={`p-3 rounded-xl ${
                     t.type === 'income' ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600"
                   }`}>
@@ -269,7 +281,7 @@ const Dashboard = () => {
                   }`}>
                     {t.type === 'income' ? "+" : "-"}${t.amount.toLocaleString()}
                   </p>
-                </div>
+                </motion.div>
               ))
             ) : (
               <div className="flex flex-col items-center justify-center py-12 text-center">
