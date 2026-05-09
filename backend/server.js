@@ -7,6 +7,7 @@ import incomeRouter from "./routes/incomeRoute.js";
 import transactionRouter from "./routes/transactionRoute.js";
 
 dotenv.config(); // MUST BE FIRST
+console.log("JWT_SECRET =", process.env.JWT_SECRET);
 
 const app = express();
 const PORT = 4000;
