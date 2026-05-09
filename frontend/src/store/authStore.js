@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { api } from "../lib/api";
 
 export const useAuthStore = create((set) => ({
   user: (() => {
@@ -18,11 +19,25 @@ export const useAuthStore = create((set) => ({
     set({ user: userData, token, isAuthenticated: true });
   },
   
-  logout: () => {
+  logout: async () => {
+    try {
+      await api.post("/auth/logout");
+    } catch (error) {
+      console.error("Logout API failed", error);
+    }
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     set({ user: null, token: null, isAuthenticated: false });
+    window.location.href = "/login";
   },
   
-  setUser: (userData) => set({ user: userData }),
+  setUser: (userData) => {
+    localStorage.setItem("user", JSON.stringify(userData));
+    set({ user: userData });
+  },
+  
+  setToken: (token) => {
+    localStorage.setItem("token", token);
+    set({ token, isAuthenticated: !!token });
+  }
 }));

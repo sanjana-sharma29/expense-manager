@@ -4,7 +4,7 @@ import Transaction from "../models/transactionModel.js";
 export const addTransaction = async (req, res) => {
   try {
     const { description, amount, category, date, type } = req.body;
-    const userId = req.user?._id;
+    const userId = req.userId;
 
     if (!description || !amount || !category || !date || !type) {
       return res.status(400).json({
@@ -42,7 +42,7 @@ export const addTransaction = async (req, res) => {
 // 📥 GET ALL TRANSACTIONS
 export const getAllTransactions = async (req, res) => {
   try {
-    const userId = req.user?._id;
+    const userId = req.userId;
     const transactions = await Transaction.find({ userId }).sort({ date: -1 });
     res.json({ success: true, data: transactions });
   } catch (error) {
@@ -55,7 +55,7 @@ export const getAllTransactions = async (req, res) => {
 export const updateTransaction = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user?._id;
+    const userId = req.userId;
     const { description, amount, category, type, date } = req.body;
 
     const updated = await Transaction.findOneAndUpdate(
@@ -86,7 +86,7 @@ export const updateTransaction = async (req, res) => {
 export const deleteTransaction = async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user?._id;
+    const userId = req.userId;
 
     const deleted = await Transaction.findOneAndDelete({ _id: id, userId });
 
@@ -110,7 +110,7 @@ export const deleteTransaction = async (req, res) => {
 // 📈 SUMMARY
 export const getSummary = async (req, res) => {
   try {
-    const userId = req.user?._id;
+    const userId = req.userId;
 
     const transactions = await Transaction.find({ userId });
 

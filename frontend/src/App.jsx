@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 import Login from "./components/Login";
 import Register from "./components/Register";
 import Dashboard from "./components/Dashboard";
@@ -20,7 +21,9 @@ function App() {
   const logout = useAuthStore((s) => s.logout);
 
   return (
-    <Routes>
+    <>
+      <Toaster position="top-right" />
+      <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       
@@ -83,6 +86,7 @@ function App() {
         />
       </Route>
     </Routes>
+    </>
   );
 }
 

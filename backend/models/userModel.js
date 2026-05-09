@@ -13,8 +13,16 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true
+  },
+  profileImage: {
+    type: String,
+    default: ""
+  },
+  refreshToken: {
+    type: String,
+    default: ""
   }
-});
+}, { timestamps: true });
 
 const userModel = mongoose.models.user || mongoose.model("User", userSchema);
 export default userModel;

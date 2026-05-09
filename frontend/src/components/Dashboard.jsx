@@ -81,7 +81,7 @@ const Dashboard = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 border-4 border-sunset-pink border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -135,7 +135,7 @@ const Dashboard = () => {
         >
           <Link 
             to="/add-transaction"
-            className="flex items-center justify-center gap-2 px-6 py-3 bg-sunset-gradient text-white rounded-xl font-bold shadow-lg shadow-sunset-pink/30 transition-transform"
+            className="flex items-center justify-center gap-2 px-6 py-3 bg-modern-gradient text-white rounded-xl font-bold shadow-lg shadow-purple-500/30 transition-transform"
           >
             <Plus size={20} />
             Add Transaction
@@ -252,7 +252,7 @@ const Dashboard = () => {
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-gray-800">Recent Activity</h2>
-            <Link to="/transactions" className="text-sm font-medium text-sunset-peach hover:underline">
+            <Link to="/transactions" className="text-sm font-medium text-pink-500 hover:underline">
               View All
             </Link>
           </div>
@@ -296,7 +296,7 @@ const Dashboard = () => {
 
           <div className="mt-6 p-4 bg-gray-50 rounded-xl border border-dashed border-gray-200">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-sunset-gradient flex items-center justify-center text-white text-xs">
+              <div className="w-8 h-8 rounded-full bg-modern-gradient flex items-center justify-center text-white text-xs">
                 AI
               </div>
               <p className="text-xs text-gray-600 leading-tight">

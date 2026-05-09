@@ -52,10 +52,10 @@ const Sidebar = ({ user, onLogout }) => {
           >
             {/* Logo Section */}
             <div className="p-8 flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-sunset-gradient flex items-center justify-center text-white shadow-lg">
+              <div className="w-10 h-10 rounded-xl bg-modern-gradient flex items-center justify-center text-white shadow-lg">
                 <Wallet size={24} />
               </div>
-              <span className="text-xl font-bold bg-clip-text text-transparent bg-sunset-gradient">
+              <span className="text-xl font-bold bg-clip-text text-transparent bg-modern-gradient">
                 FinTrack
               </span>
             </div>
@@ -63,8 +63,8 @@ const Sidebar = ({ user, onLogout }) => {
             {/* User Profile Section */}
             <div className="px-8 py-6 border-y border-gray-50 bg-gray-50/50">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-sunset-gradient p-0.5">
-                  <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-sunset-peach font-bold text-lg overflow-hidden">
+                <div className="w-12 h-12 rounded-full bg-modern-gradient p-0.5">
+                  <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-pink-500 font-bold text-lg overflow-hidden">
                     {user?.avatar ? (
                       <img src={user.avatar} alt="Avatar" className="w-full h-full object-cover" />
                     ) : (
@@ -90,8 +90,8 @@ const Sidebar = ({ user, onLogout }) => {
                     to={item.path}
                     className={`flex items-center gap-4 px-4 py-3 rounded-xl transition-all duration-200 group ${
                       isActive(item.path)
-                        ? "bg-sunset-gradient text-white shadow-md"
-                        : "text-gray-500 hover:bg-sunset-pink/10 hover:text-sunset-peach"
+                        ? "bg-modern-gradient text-white shadow-md"
+                        : "text-gray-500 hover:bg-purple-500/10 hover:text-pink-500"
                     }`}
                   >
                     <item.icon size={20} className={isActive(item.path) ? "text-white" : "group-hover:scale-110 transition-transform"} />

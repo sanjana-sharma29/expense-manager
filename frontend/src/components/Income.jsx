@@ -98,7 +98,7 @@ const Income = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 border-4 border-sunset-peach border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -113,7 +113,7 @@ const Income = () => {
         </div>
         <Link 
           to="/add-transaction?type=income"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-sunset-gradient text-white rounded-xl font-bold shadow-lg shadow-sunset-pink/30 hover:scale-105 transition-transform active:scale-95"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-modern-gradient text-white rounded-xl font-bold shadow-lg shadow-purple-500/30 hover:scale-105 transition-transform active:scale-95"
         >
           <Plus size={20} />
           Add Income
@@ -165,8 +165,8 @@ const Income = () => {
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="incomeGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#ff7eb3" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#ff7eb3" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0}/>
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
@@ -194,7 +194,7 @@ const Income = () => {
               <Area 
                 type="monotone" 
                 dataKey="amount" 
-                stroke="#ff7eb3" 
+                stroke="#8B5CF6" 
                 strokeWidth={4}
                 fillOpacity={1} 
                 fill="url(#incomeGradient)" 
@@ -216,7 +216,7 @@ const Income = () => {
             </button>
             <button 
               onClick={handleExport}
-              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-sunset-peach bg-sunset-pink/10 rounded-lg hover:bg-sunset-pink/20 transition-colors"
+              className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-pink-500 bg-purple-500/10 rounded-lg hover:bg-purple-500/20 transition-colors"
             >
               <Download size={16} />
               Export

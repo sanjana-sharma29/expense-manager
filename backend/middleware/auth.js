@@ -1,48 +1,36 @@
 import User from "../models/userModel.js";
 import jwt from "jsonwebtoken";
-const JWT_SECRET = process.env.JWT_SECRET;
 
 export default async function authMiddleware(req, res, next) {
   try {
     const authHeader = req.headers.authorization;
-    // DEBUG: log minimal auth context
-    console.log("[auth] path:", req.method, req.originalUrl);
-    console.log("[auth] hasAuthHeader:", !!authHeader);
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(401).json({
-        success: false,
-        message: "Not authorized or token missing",
-      });
+      return res.status(401).json({ success: false, message: "Not authorized, token missing" });
     }
 
     const token = authHeader.split(" ")[1];
-    console.log("[auth] tokenLen:", token?.length);
-
-    const payload = jwt.verify(token, JWT_SECRET);
-
-    const user = await User.findById(payload.userId).select("_id name email");
-
-    if (!user) {
-      return res.status(401).json({
-        success: false,
-        message: "User not found",
-      });
+    if (!token) {
+      return res.status(401).json({ success: false, message: "Token missing" });
     }
 
-    // ✅ attach user
-    req.user = user;
+    const JWT_SECRET = process.env.JWT_SECRET;
+    const payload = jwt.verify(token, JWT_SECRET);
 
-    // ✅ ALSO add this (very useful)
+    const user = await User.findById(payload.userId).select("-password -refreshToken");
+
+    if (!user) {
+      return res.status(401).json({ success: false, message: "User not found" });
+    }
+
+    req.user = user;
     req.userId = user._id;
 
     next();
   } catch (error) {
-    console.error("[auth] JWT verification failed:", error?.message);
-
-    return res.status(401).json({
-      success: false,
-      message: "Token invalid or expired",
-    });
+    if (error.name === "TokenExpiredError") {
+      return res.status(401).json({ success: false, message: "Token expired", isExpired: true });
+    }
+    return res.status(401).json({ success: false, message: "Token invalid" });
   }
 }

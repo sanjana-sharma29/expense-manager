@@ -32,6 +32,9 @@ const Profile = () => {
     confirmPassword: "",
   });
   const [summary, setSummary] = useState({ income: 0, expense: 0, balance: 0 });
+  const [profileImage, setProfileImage] = useState(null);
+  const [previewImage, setPreviewImage] = useState(null);
+  const fileInputRef = React.useRef(null);
 
   const [loadingPage, setLoadingPage] = useState(true);
   const [savingProfile, setSavingProfile] = useState(false);
@@ -90,6 +93,14 @@ const Profile = () => {
     setProfileForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setProfileImage(file);
+      setPreviewImage(URL.createObjectURL(file));
+    }
+  };
+
   const handlePasswordChange = (e) => {
     setPasswordForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -100,12 +111,19 @@ const Profile = () => {
     }
     setSavingProfile(true);
     try {
-      const res = await api.put("/auth/update", {
-        name: profileForm.name,
-        email: profileForm.email,
+      const formData = new FormData();
+      formData.append("name", profileForm.name);
+      formData.append("email", profileForm.email);
+      if (profileImage) {
+        formData.append("profileImage", profileImage);
+      }
+
+      const res = await api.put("/auth/update", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
       });
       if (res.data?.success) {
         showMsg(setProfileMsg, "success", "Profile updated successfully!");
+        useAuthStore.getState().setUser(res.data.user);
       } else {
         showMsg(setProfileMsg, "error", res.data?.message || "Update failed.");
       }
@@ -167,7 +185,7 @@ const Profile = () => {
   if (loadingPage) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 border-4 border-sunset-peach border-t-transparent rounded-full animate-spin" />
+        <div className="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -177,16 +195,24 @@ const Profile = () => {
     <div className="max-w-5xl mx-auto space-y-8 pb-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* ── Profile Header ── */}
       <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-sunset-gradient opacity-[0.05] -mr-32 -mt-32 rounded-full" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-modern-gradient opacity-[0.05] -mr-32 -mt-32 rounded-full" />
         <div className="flex flex-col md:flex-row items-center gap-8 relative z-10">
           {/* Avatar */}
           <div className="relative group">
-            <div className="w-32 h-32 rounded-full bg-sunset-gradient p-1 shadow-lg shadow-sunset-pink/20">
-              <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-sunset-peach text-4xl font-bold overflow-hidden border-4 border-white">
-                {initials}
+            <div className="w-32 h-32 rounded-full bg-modern-gradient p-1 shadow-lg shadow-purple-500/20">
+              <div className="w-full h-full rounded-full bg-white flex items-center justify-center text-pink-500 text-4xl font-bold overflow-hidden border-4 border-white">
+                {previewImage || storeUser?.profileImage ? (
+                  <img src={previewImage || `http://localhost:4000${storeUser.profileImage}`} alt="Profile" className="w-full h-full object-cover" />
+                ) : (
+                  initials
+                )}
               </div>
             </div>
-            <button className="absolute bottom-0 right-0 p-2 bg-white rounded-full shadow-md border border-gray-100 text-gray-500 hover:text-sunset-peach transition-all transform group-hover:scale-110">
+            <input type="file" ref={fileInputRef} className="hidden" accept="image/*" onChange={handleImageChange} />
+            <button 
+              onClick={() => fileInputRef.current?.click()}
+              className="absolute bottom-0 right-0 p-2 bg-white rounded-full shadow-md border border-gray-100 text-gray-500 hover:text-pink-500 transition-all transform group-hover:scale-110"
+            >
               <Camera size={18} />
             </button>
           </div>
@@ -203,7 +229,7 @@ const Profile = () => {
               {profileForm.email || storeUser?.email || "No email"}
             </p>
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-4">
-              <span className="px-4 py-1.5 bg-sunset-pink/10 text-sunset-peach rounded-full text-xs font-bold">
+              <span className="px-4 py-1.5 bg-purple-500/10 text-pink-500 rounded-full text-xs font-bold">
                 Premium Account
               </span>
               <button
@@ -265,7 +291,7 @@ const Profile = () => {
                   name="name"
                   value={profileForm.name}
                   onChange={handleProfileChange}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-sunset-peach/20 outline-none transition-all text-gray-700 font-medium"
+                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-pink-500/20 outline-none transition-all text-gray-700 font-medium"
                 />
               </div>
             </div>
@@ -279,7 +305,7 @@ const Profile = () => {
                   name="email"
                   value={profileForm.email}
                   onChange={handleProfileChange}
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-sunset-peach/20 outline-none transition-all text-gray-700 font-medium"
+                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-pink-500/20 outline-none transition-all text-gray-700 font-medium"
                 />
               </div>
             </div>
@@ -291,7 +317,7 @@ const Profile = () => {
                 <input
                   type="text"
                   placeholder="+1 (555) 000-0000"
-                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-sunset-peach/20 outline-none transition-all text-gray-700 font-medium"
+                  className="w-full pl-12 pr-4 py-3 bg-gray-50 border-none rounded-xl focus:ring-2 focus:ring-pink-500/20 outline-none transition-all text-gray-700 font-medium"
                 />
               </div>
             </div>
@@ -299,7 +325,7 @@ const Profile = () => {
             <button
               onClick={handleUpdateProfile}
               disabled={savingProfile}
-              className="w-full py-4 bg-sunset-gradient text-white rounded-xl font-bold shadow-lg shadow-sunset-pink/20 hover:opacity-90 transition-opacity active:scale-[0.98] mt-4 flex items-center justify-center gap-2 disabled:opacity-60"
+              className="w-full py-4 bg-modern-gradient text-white rounded-xl font-bold shadow-lg shadow-purple-500/20 hover:opacity-90 transition-opacity active:scale-[0.98] mt-4 flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {savingProfile && <Loader2 size={18} className="animate-spin" />}
               {savingProfile ? "Saving…" : "Update Profile"}

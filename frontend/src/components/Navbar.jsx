@@ -18,7 +18,7 @@ const Navbar = ({ user, onLogout }) => {
   return (
     <header className="h-20 flex items-center justify-between px-8 bg-transparent sticky top-0 z-20 backdrop-blur-sm">
       {/* Left: Search Bar (Placeholder) */}
-      <div className="hidden md:flex items-center gap-3 bg-white/50 border border-gray-100 px-4 py-2 rounded-xl focus-within:ring-2 focus-within:ring-sunset-pink/20 transition-all">
+      <div className="hidden md:flex items-center gap-3 bg-white/50 border border-gray-100 px-4 py-2 rounded-xl focus-within:ring-2 focus-within:ring-purple-500/20 transition-all">
         <Search size={18} className="text-gray-400" />
         <input 
           type="text" 
@@ -30,9 +30,9 @@ const Navbar = ({ user, onLogout }) => {
       {/* Right: Actions & Profile */}
       <div className="flex items-center gap-6 ml-auto">
         {/* Notifications */}
-        <button className="relative p-2 text-gray-500 hover:text-sunset-peach transition-colors">
+        <button className="relative p-2 text-gray-500 hover:text-pink-500 transition-colors">
           <Bell size={22} />
-          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-sunset-pink rounded-full border-2 border-white"></span>
+          <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-pink-500 rounded-full border-2 border-white"></span>
         </button>
 
         {/* User Dropdown */}
@@ -41,7 +41,7 @@ const Navbar = ({ user, onLogout }) => {
             onClick={() => setOpen(!open)}
             className="flex items-center gap-3 p-1.5 rounded-full hover:bg-white/80 transition-all border border-transparent hover:border-gray-100"
           >
-            <div className="w-9 h-9 rounded-full bg-sunset-gradient flex items-center justify-center text-white text-sm font-bold shadow-sm">
+            <div className="w-9 h-9 rounded-full bg-modern-gradient flex items-center justify-center text-white text-sm font-bold shadow-sm">
               {initials}
             </div>
             <ChevronDown size={16} className={`text-gray-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />

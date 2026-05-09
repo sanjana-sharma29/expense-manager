@@ -104,7 +104,7 @@ const Expenses = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 border-4 border-orange-500 border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
@@ -119,7 +119,7 @@ const Expenses = () => {
         </div>
         <Link 
           to="/add-transaction?type=expense"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl font-bold shadow-lg shadow-orange-500/30 hover:scale-105 transition-transform active:scale-95"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-modern-gradient text-white rounded-xl font-bold shadow-lg shadow-purple-500/30 hover:scale-105 transition-transform active:scale-95"
         >
           <Plus size={20} />
           Add Expense
@@ -134,7 +134,7 @@ const Expenses = () => {
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-2 text-sm font-bold rounded-lg transition-all ${
               activeTab === tab 
-                ? "bg-orange-500 text-white shadow-md shadow-orange-500/20" 
+                ? "bg-pink-500 text-white shadow-md shadow-purple-500/20" 
                 : "text-gray-500 hover:text-gray-800"
             }`}
           >
@@ -148,16 +148,16 @@ const Expenses = () => {
           {/* Stats Cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { title: "Total Expenses", value: `$${stats.total.toLocaleString()}`, icon: DollarSign, color: "text-orange-600" },
-              { title: "Average Expense", value: `$${Math.round(stats.average).toLocaleString()}`, icon: Activity, color: "text-orange-500" },
-              { title: "Transactions", value: stats.count, icon: List, color: "text-orange-400" },
+              { title: "Total Expenses", value: `$${stats.total.toLocaleString()}`, icon: DollarSign, color: "text-pink-600" },
+              { title: "Average Expense", value: `$${Math.round(stats.average).toLocaleString()}`, icon: Activity, color: "text-pink-500" },
+              { title: "Transactions", value: stats.count, icon: List, color: "text-pink-400" },
             ].map((stat, idx) => (
               <motion.div
                 key={stat.title}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: idx * 0.1 }}
-                className={`p-6 bg-white rounded-2xl shadow-sm border ${idx === 0 ? "border-orange-500/20 ring-1 ring-orange-500/10" : "border-gray-100"} hover:shadow-md transition-shadow relative overflow-hidden`}
+                className={`p-6 bg-white rounded-2xl shadow-sm border ${idx === 0 ? "border-pink-500/20 ring-1 ring-purple-500/10" : "border-gray-100"} hover:shadow-md transition-shadow relative overflow-hidden`}
               >
                 <div className="flex items-center justify-between relative z-10">
                   <div>
@@ -176,7 +176,7 @@ const Expenses = () => {
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
             <div className="flex items-center justify-between mb-8">
               <h2 className="text-xl font-bold text-gray-800">Daily Expense Trends</h2>
-              <div className="p-2 bg-orange-50 text-orange-500 rounded-lg">
+              <div className="p-2 bg-orange-50 text-pink-500 rounded-lg">
                 <TrendingDown size={20} />
               </div>
             </div>
@@ -186,8 +186,8 @@ const Expenses = () => {
                 <AreaChart data={chartData}>
                   <defs>
                     <linearGradient id="expenseGradient" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f97316" stopOpacity={0.2}/>
-                      <stop offset="95%" stopColor="#f97316" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#EC4899" stopOpacity={0.2}/>
+                      <stop offset="95%" stopColor="#EC4899" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
@@ -215,7 +215,7 @@ const Expenses = () => {
                   <Area 
                     type="monotone" 
                     dataKey="amount" 
-                    stroke="#f97316" 
+                    stroke="#EC4899" 
                     strokeWidth={4}
                     fillOpacity={1} 
                     fill="url(#expenseGradient)" 
@@ -236,7 +236,7 @@ const Expenses = () => {
                 </Link>
                 <button 
                   onClick={handleExport}
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-orange-500 rounded-lg hover:bg-orange-600 transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-pink-500 rounded-lg hover:bg-pink-600 transition-colors"
                 >
                   <Download size={16} />
                   Export
@@ -280,7 +280,7 @@ const Expenses = () => {
             <div className="space-y-6">
               {transactions.slice(0, 3).map((t, i) => (
                 <div key={i} className="flex items-start gap-3">
-                  <div className="w-2 h-2 rounded-full bg-orange-500 mt-2 flex-shrink-0" />
+                  <div className="w-2 h-2 rounded-full bg-pink-500 mt-2 flex-shrink-0" />
                   <div>
                     <p className="text-sm font-bold text-gray-800 leading-tight">{t.description}</p>
                     <p className="text-xs text-gray-500 mt-1">${t.amount.toLocaleString()}</p>
@@ -288,7 +288,7 @@ const Expenses = () => {
                 </div>
               ))}
             </div>
-            <Link to="/transactions" className="mt-8 flex items-center justify-between text-sm font-bold text-orange-600 hover:gap-2 transition-all">
+            <Link to="/transactions" className="mt-8 flex items-center justify-between text-sm font-bold text-pink-600 hover:gap-2 transition-all">
               See full history
               <ChevronRight size={16} />
             </Link>
@@ -311,7 +311,7 @@ const Expenses = () => {
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: `${(cat.amount / stats.total) * 100}%` }}
-                      className="h-full bg-orange-500 rounded-full"
+                      className="h-full bg-pink-500 rounded-full"
                     />
                   </div>
                 </div>
@@ -320,7 +320,7 @@ const Expenses = () => {
           </div>
 
           {/* Helpful Tip */}
-          <div className="p-6 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl text-white shadow-lg shadow-orange-500/20">
+          <div className="p-6 bg-modern-gradient rounded-2xl text-white shadow-lg shadow-purple-500/20">
             <h3 className="font-bold mb-2">Smart Saving Tip</h3>
             <p className="text-sm text-white/90 leading-relaxed">
               Try to reduce your "{categories[0]?.name || 'Top'}" spending by 10% this month to reach your goal faster!
