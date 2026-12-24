@@ -10,9 +10,11 @@ import { connectDB } from "./config/db.js";
 import userRouter from "./routes/userRouter.js";
 import incomeRouter from "./routes/incomeRoute.js";
 import transactionRouter from "./routes/transactionRoute.js";
+import dns from "node:dns";
 
+dns.setServers(["8.8.8.8", "8.8.4.4"]);
 dotenv.config(); // MUST BE FIRST
-console.log("JWT_SECRET =", process.env.JWT_SECRET);
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
